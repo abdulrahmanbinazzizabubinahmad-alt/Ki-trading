@@ -16,6 +16,20 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
+### iSH unter iOS
+
+In iSH zuerst die Alpine-Pakete und die virtuelle Umgebung installieren:
+
+```bash
+cd ~/Ki-trading
+apk add python3 py3-pip py3-virtualenv build-base python3-dev openblas-dev gfortran
+apk add py3-pandas py3-numpy py3-scikit-learn
+python3 -m virtualenv --system-site-packages .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install alpaca-py yfinance python-dotenv pytest
+cp .env.example .env
+```
+
 ## Backtest
 
 ```bash

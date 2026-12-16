@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 import pandas as pd
 
 from .config import Settings
@@ -14,7 +15,7 @@ class BacktestResult:
     accuracy: float
 
 
-def backtest(prices: pd.DataFrame, settings: Settings | None = None) -> BacktestResult:
+def backtest(prices: pd.DataFrame, settings: Optional[Settings] = None) -> BacktestResult:
     settings = settings or Settings()
     frame = make_features(prices)
     if len(frame) < 100:
