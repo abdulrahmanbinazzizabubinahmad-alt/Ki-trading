@@ -1,0 +1,2 @@
+"""Simple paper-trading MVP."""
+
